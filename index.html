@@ -1,45 +1,40 @@
-<footer>
-  <div>RADIOLOGY ATLAS</div>
-  <p id="footerText">Learn • Explore • Practice</p>
-  <p>Educational project | Plain Radiographic Anatomy</p>
-</footer>
-
-<script>
-let arabic=false;
-
-const sections=[
- ["🩻","X-ray Anatomy","Explore human anatomy through plain radiographs.","تشريح الأشعة","اكتشف تشريح جسم الإنسان من خلال صور الأشعة العادية."],
- ["🔬","Interactive Lab","Identify anatomical structures interactively.","المختبر التفاعلي","تعرف على التراكيب التشريحية بطريقة تفاعلية."],
- ["🧍","3D Anatomy","Explore three-dimensional anatomy models.","التشريح ثلاثي الأبعاد","استكشف نماذج التشريح ثلاثية الأبعاد."],
- ["📐","Positioning","Learn radiographic positioning techniques.","وضعيات التصوير","تعلم وضعيات التصوير الشعاعي."],
- ["🩺","Image Interpretation","Learn how to analyze radiographic images.","تفسير الصور","تعلم كيفية تحليل صور الأشعة."],
- ["🤖","Quiz Center","Test your knowledge with Professor Ray!","مركز الاختبارات","اختبر معلوماتك مع Professor Ray!"],
- ["📚","Medical Dictionary","Discover medical and radiology terminology.","القاموس الطبي","تعرف على المصطلحات الطبية والشعاعية."],
- ["⭐","Learning Resources","Explore additional educational materials.","المصادر التعليمية","اكتشف مواد تعليمية إضافية."]
-];
-
-function render(){
- document.documentElement.lang=arabic?"ar":"en";
- document.documentElement.dir=arabic?"rtl":"ltr";
- document.querySelector(".lang").textContent=arabic?"English":"العربية";
- document.getElementById("tag").textContent=arabic?"تشريح الجسم بالأشعة العادية":"PLAIN RADIOGRAPHIC ANATOMY";
- document.getElementById("heading").textContent=arabic?"اكتشف تشريح الجسم من خلال الأشعة":"Discover Anatomy Through X-ray";
- document.getElementById("intro").textContent=arabic?"منصتك التعليمية التفاعلية لتعلم التشريح الشعاعي. استكشف وافهم واختبر معلوماتك.":"Your interactive learning destination for radiographic anatomy. Explore, understand and test your knowledge.";
- document.getElementById("explore").textContent=arabic?"استكشف التشريح":"Explore Anatomy";
- document.getElementById("start").textContent=arabic?"ابدأ الاختبار":"Start Quiz";
- document.getElementById("imageCaption").textContent=arabic?"اكتشف العلم وراء كل صورة شعاعية":"Explore the science behind every radiograph";
- document.getElementById("sectionTitle").textContent=arabic?"استكشف أقسام التعلم":"Explore Our Learning Sections";
- document.getElementById("sectionSub").textContent=arabic?"كل ما تحتاجه لتعلم التشريح الشعاعي":"Everything you need to learn radiographic anatomy";
- document.getElementById("footerText").textContent=arabic?"تعلّم • استكشف • تدرّب":"Learn • Explore • Practice";
- document.getElementById("cards").innerHTML=sections.map(s=>
- <a href="${s[1]==='Quiz Center'?'#quiz':'#sections'}" class="card" ${s[1]==='Quiz Center'?'id="quiz"':''}>
- <div class="symbol">${s[0]}</div>
- <h3>${arabic?s[3]:s[1]}</h3>
- <p>${arabic?s[4]:s[2]}</p>
- </a>).join("");
 }
-function toggleLanguage(){arabic=!arabic;render();}
-render();
+document.getElementById("language").onclick = () => {
+  arabic = !arabic;
+  const d = arabic ? translations : english;
+  document.documentElement.lang = arabic ? "ar" : "en";
+  document.documentElement.dir = arabic ? "rtl" : "ltr";
+  document.getElementById("language").textContent = arabic ? "English" : "العربية";
+  Object.keys(d).forEach(key => {
+    const el = document.getElementById(key);
+    if(el) el.textContent = d[key];
+  });
+  document.getElementById("rayMessage").textContent = d.rayMessage;
+};
+let questionIndex = 0;
+function answer(choice) {
+  const buttons = document.querySelectorAll("#answers button");
+  buttons.forEach(b => b.disabled = true);
+  const correct = choice === 1;
+  document.getElementById("robot").textContent = correct ? "🤖🎉" : "🤖💭";
+  document.getElementById("rayMessage").textContent =
+    correct ? (arabic ? translations.correct : english.correct) :
+    (arabic ? translations.wrong : english.wrong);
+  const feedback = document.getElementById("feedback");
+  feedback.hidden = false;
+  feedback.textContent = correct ? "✓ " + (arabic ? translations.explanation : english.explanation) :
+    "✦ " + (arabic ? translations.explanation : english.explanation);
+  document.getElementById("next").hidden = false;
+}
+function nextQuestion() {
+  document.getElementById("rayMessage").textContent =
+    arabic ? "رائع! سنضيف المزيد من الأسئلة قريباً." : "Great! More questions are coming soon.";
+  document.getElementById("question").textContent =
+    arabic ? "انتهى السؤال التجريبي الأول." : "You have completed the demo question.";
+  document.getElementById("answers").hidden = true;
+  document.getElementById("next").hidden = true;
+  document.getElementById("feedback").hidden = true;
+}
 </script>
 </body>
 </html>
