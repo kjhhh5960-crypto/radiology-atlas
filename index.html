@@ -1,40 +1,132 @@
-}
-document.getElementById("language").onclick = () => {
-  arabic = !arabic;
-  const d = arabic ? translations : english;
-  document.documentElement.lang = arabic ? "ar" : "en";
-  document.documentElement.dir = arabic ? "rtl" : "ltr";
-  document.getElementById("language").textContent = arabic ? "English" : "العربية";
-  Object.keys(d).forEach(key => {
-    const el = document.getElementById(key);
-    if(el) el.textContent = d[key];
-  });
-  document.getElementById("rayMessage").textContent = d.rayMessage;
+HTML
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RADIOLOGY ATLAS</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071426;color:#eaf6ff;font-family:Arial,sans-serif}
+header{text-align:center;padding:35px 15px;background:#0b203b;border-bottom:2px solid #00cfff}
+h1{color:#35d7ff;letter-spacing:3px}
+header p{color:#a9c8df}
+button{background:#087da8;color:white;border:0;padding:12px 18px;border-radius:9px;font-size:15px;cursor:pointer}
+#language{position:absolute;top:15px;right:15px}
+main{max-width:1000px;margin:auto;padding:20px}
+h2{color:#39d5ff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.card{background:#102945;border:1px solid #17618b;border-radius:14px;padding:22px;min-height:130px}
+.card h3{color:#42d9ff}
+.card p{color:#bdd2e3}
+#quiz{margin-top:25px;background:#102945;border:1px solid #1686b5;border-radius:15px;padding:20px}
+#robot{font-size:45px}
+.answer{display:block;width:100%;margin:10px 0;text-align:left;background:#17466b}
+#feedback{color:#50e5bd;margin-top:15px}
+footer{text-align:center;color:#8caec5;padding:25px}
+</style>
+</head>
+<body>
+
+<button id="language">العربية</button>
+
+<header>
+<h1>RADIOLOGY ATLAS</h1>
+<p id="subtitle">Your Interactive Radiology Learning World</p>
+<p>✦ Learn • Explore • Discover ✦</p>
+</header>
+
+<main>
+<h2 id="welcome">Welcome to Radiology Atlas</h2>
+<p id="intro">Explore the world of medical imaging through learning and practice.</p>
+
+<div class="grid">
+<div class="card"><h3>🩻 <span id="s1">X-ray Anatomy</span></h3><p id="d1">Learn normal anatomy on X-ray images.</p></div>
+<div class="card"><h3>🔬 <span id="s2">Interactive Lab</span></h3><p id="d2">Explore radiology concepts.</p></div>
+<div class="card"><h3>🧠 <span id="s3">3D Anatomy</span></h3><p id="d3">Discover the human body in 3D.</p></div>
+<div class="card"><h3>📍 <span id="s4">Positioning</span></h3><p id="d4">Learn patient positioning techniques.</p></div>
+<div class="card"><h3>🔎 <span id="s5">Image Interpretation</span></h3><p id="d5">Practice reading medical images.</p></div>
+<div class="card"><h3>🎯 <span id="s6">Quiz Center</span></h3><p id="d6">Test your radiology knowledge.</p></div>
+<div class="card"><h3>📚 <span id="s7">Medical Dictionary</span></h3><p id="d7">Learn important medical terms.</p></div>
+<div class="card"><h3>🌐 <span id="s8">Learning Resources</span></h3><p id="d8">Build your radiology knowledge.</p></div>
+</div>
+
+<section id="quiz">
+<h2 id="quiztitle">Quiz Center</h2>
+<div id="robot">🤖</div>
+<h3 id="rayname">Professor Ray</h3>
+<p id="question">Which imaging method uses X-rays?</p>
+<div id="answers">
+<button class="answer" onclick="answer(0)">A. Ultrasound</button>
+<button class="answer" onclick="answer(1)">B. X-ray</button>
+<button class="answer" onclick="answer(2)">C. MRI</button>
+</div>
+<p id="feedback"></p>
+<button id="next" onclick="resetQuiz()" hidden>Try Again</button>
+</section>
+</main>
+
+<footer>RADIOLOGY ATLAS © 2026</footer>
+
+<script>
+let arabic=false;
+const english={
+subtitle:"Your Interactive Radiology Learning World",
+welcome:"Welcome to Radiology Atlas",
+intro:"Explore the world of medical imaging through learning and practice.",
+names:["X-ray Anatomy","Interactive Lab","3D Anatomy","Positioning","Image Interpretation","Quiz Center","Medical Dictionary","Learning Resources"],
+descs:["Learn normal anatomy on X-ray images.","Explore radiology concepts.","Discover the human body in 3D.","Learn patient positioning techniques.","Practice reading medical images.","Test your radiology knowledge.","Learn important medical terms.","Build your radiology knowledge."],
+quiz:"Which imaging method uses X-rays?",
+answers:["A. Ultrasound","B. X-ray","C. MRI"],
+correct:"Excellent! You are correct. 🎉",
+wrong:"Not quite! The correct answer is X-ray.",
+again:"Try Again"
 };
-let questionIndex = 0;
-function answer(choice) {
-  const buttons = document.querySelectorAll("#answers button");
-  buttons.forEach(b => b.disabled = true);
-  const correct = choice === 1;
-  document.getElementById("robot").textContent = correct ? "🤖🎉" : "🤖💭";
-  document.getElementById("rayMessage").textContent =
-    correct ? (arabic ? translations.correct : english.correct) :
-    (arabic ? translations.wrong : english.wrong);
-  const feedback = document.getElementById("feedback");
-  feedback.hidden = false;
-  feedback.textContent = correct ? "✓ " + (arabic ? translations.explanation : english.explanation) :
-    "✦ " + (arabic ? translations.explanation : english.explanation);
-  document.getElementById("next").hidden = false;
+const arabicText={
+subtitle:"عالمك التفاعلي لتعلم الأشعة",
+welcome:"أهلاً بك في أطلس الأشعة",
+intro:"اكتشف عالم التصوير الطبي من خلال التعلم والتطبيق.",
+names:["تشريح الأشع
+
+ة","المختبر التفاعلي","التشريح ثلاثي الأبعاد","وضعيات التصوير","تفسير الصور","مركز الاختبارات","القاموس الطبي","مصادر التعلم"],
+descs:["تعلم التشريح الطبيعي في صور الأشعة.","استكشف مفاهيم الأشعة.","اكتشف جسم الإنسان ثلاثي الأبعاد.","تعلم وضعيات المرضى.","تدرب على قراءة الصور الطبية.","اختبر معلوماتك في الأشعة.","تعلم المصطلحات الطبية المهمة.","طور معرفتك بعلم الأشعة."],
+quiz:"أي طريقة تصوير تستخدم الأشعة السينية؟",
+answers:["أ. الموجات فوق الصوتية","ب. الأشعة السينية","ج. الرنين المغناطيسي"],
+correct:"ممتاز! إجابة صحيحة 🎉",
+wrong:"مو صحيح! الإجابة الصحيحة هي الأشعة السينية.",
+again:"حاول مرة أخرى"
+};
+
+document.getElementById("language").onclick=()=>{
+arabic=!arabic;
+let t=arabic?arabicText:english;
+document.documentElement.lang=arabic?"ar":"en";
+document.documentElement.dir=arabic?"rtl":"ltr";
+document.getElementById("language").textContent=arabic?"English":"العربية";
+["subtitle","welcome","intro"].forEach(id=>document.getElementById(id).textContent=t[id]);
+for(let i=0;i<8;i++){
+document.getElementById("s"+(i+1)).textContent=t.names[i];
+document.getElementById("d"+(i+1)).textContent=t.descs[i];
 }
-function nextQuestion() {
-  document.getElementById("rayMessage").textContent =
-    arabic ? "رائع! سنضيف المزيد من الأسئلة قريباً." : "Great! More questions are coming soon.";
-  document.getElementById("question").textContent =
-    arabic ? "انتهى السؤال التجريبي الأول." : "You have completed the demo question.";
-  document.getElementById("answers").hidden = true;
-  document.getElementById("next").hidden = true;
-  document.getElementById("feedback").hidden = true;
+document.getElementById("quiztitle").textContent=arabic?"مركز الاختبارات":"Quiz Center";
+document.getElementById("question").textContent=t.quiz;
+document.querySelectorAll(".answer").forEach((b,i)=>b.textContent=t.answers[i]);
+document.getElementById("feedback").textContent="";
+document.getElementById("next").hidden=true;
+document.querySelectorAll(".answer").forEach(b=>b.disabled=false);
+};
+
+function answer(choice){
+document.querySelectorAll(".answer").forEach(b=>b.disabled=true);
+let t=arabic?arabicText:english;
+document.getElementById("feedback").textContent=choice===1?t.correct:t.wrong;
+document.getElementById("next").hidden=false;
+}
+function resetQuiz(){
+document.getElementById("feedback").textContent="";
+document.getElementById("next").hidden=true;
+document.querySelectorAll(".answer").forEach(b=>b.disabled=false);
 }
 </script>
 </body>
-</html>
+  </html>
